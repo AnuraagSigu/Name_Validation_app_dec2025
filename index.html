@@ -1,0 +1,69 @@
+<html>
+<head>
+<title> Name Validation App by Anuraag </title>
+<style> *{font-size:40px;  text-align:center;  margin:auto;}
+	body{background-color:lightyellow;}
+</style>
+</head>
+
+<body>
+</br>
+</br>
+	<h1>Name Validation App</h1>
+</br>
+
+	<form onsubmit="show()">
+		<input type="text" id="name" placeholder="Enter Name" style="width:50%; border-radius:10px"/></br></br>	
+		
+		<input type="submit"/>
+
+	</form>
+</br>
+	<h2 id="msg"></h2>
+
+	<script>
+		function show()
+		{
+			event.preventDefault();
+			
+			let name = document.getElementById("name");
+			let msg = document.getElementById("msg");
+
+			if (name.value === "")
+			{
+				alert("Name Cannot be empty");
+				msg.innerHTML="";
+				name.focus();
+				return;
+			}
+
+			if (name.value.trim() === "")
+			{
+				alert ("Name cannot be Blank spaces");
+				msg.innerHTML="";
+				name.value="";
+				name.focus();
+				return;
+			}
+
+			if (! name.value.match(/^[A-Za-z ]+$/))
+			{
+				alert ("Name should contain only alphabets");
+				msg.innerHTML= "";
+				name.value="";
+				name.focus();
+				return;
+			}
+
+			let tarik = new Date();
+			let hr = tarik.getHours();
+
+			if (hr < 12) msg.innerHTML = "Good Morning " + name.value;
+			else if (hr < 16) msg.innerHTML = "Good Afternoon " + name.value;
+			else msg.innerHTML = "Good Evening " + name.value;
+
+			
+		}
+	</script>
+</body>
+</html>
